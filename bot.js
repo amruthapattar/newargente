@@ -1,33 +1,31 @@
-// Arte Dental Chatbot Refactored (Bären Haus Pattern)
+// Argenté Chatbot Refactored (Bären Haus Pattern)
 
 // ============================================
 // CONFIGURATION
 // ============================================
 
 const CONFIG = {
-    WORKERS_URL: 'https://shy-sea-f6b0.cogniqaiamruthap.workers.dev',
+    WORKERS_URL: 'https://soft-wood-606f.amruthaspattar999.workers.dev/',
 
     BUSINESS_INFO: {
-        name: 'Arte Dental',
-        website: 'www.artedental.co.uk',
-        location: '85 Bishop Street, Birmingham, B5 6EE, United Kingdom (Digbeth area, near Bull Ring & New Street Station)',
-        phone: '+44 7398 243653',
-        email: 'hello@artedental.co.uk',
-        instagram: '@artedentaluk',
-        facebook: 'https://www.facebook.com/p/Arte-Dental-61579272582519/',
+        name: 'Argenté',
+        website: 'None',
+        location: 'United Kingdom',
+        phone: '+44 4444 444444',
+        email: 'None',
+        instagram: 'None',
+        facebook: 'None',
 
         hours: {
-            'Monday - Thursday': '9:00 AM – 6:30 PM',
-            'Friday': '8:30 AM – 5:30 PM',
-            'Saturday': '9:00 AM – 2:00 PM',
-            'Sunday': 'Closed'
+            'Monday - Friday': 'Book via Consultation',
+            'Saturday - Sunday': 'Closed'
         },
 
         services: [
-            'Composite Bonding (Precision-sculpted resin)',
+            'Composite Bonding',
             'Professional Teeth Whitening',
-            'Smile Makeovers & Transformations',
-            'General Dentistry in a luxury setting'
+            'Smile Makeovers & Advanced Transformations',
+            'Bespoke Luxury Treatments'
         ]
     }
 };
@@ -36,7 +34,7 @@ const CONFIG = {
 // SYSTEM PROMPT FALLBACK
 // ============================================
 
-const SYSTEM_CONTEXT = `You are the Professional Senior Medical Receptionist for Arte Dental.
+const SYSTEM_CONTEXT = `You are the Professional Senior Medical Receptionist for Argenté.
 Tone: Strictly professional, clinical, and welcoming.
 Business Info: ${JSON.stringify(CONFIG.BUSINESS_INFO)}
 Only answer questions related to the clinic. Declining unrelated topics politely. No asterisks or emojis.`;
@@ -74,11 +72,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const chatClearBtn = document.getElementById('chat-clear-btn');
     if (chatClearBtn) {
         chatClearBtn.addEventListener('click', () => {
-            if (confirm('Clear your conversation history?')) {
+            if (confirm('Would you like to clear the current conversation?')) {
                 chatMessages.innerHTML = `
                     <div class="message bot-message">
-                        Hello! Welcome to Arte Dental. I can help you with appointments, opening hours, or treatment info.
-                        How can I assist you today?
+                        Welcome to Argenté. I am here to assist you with our bespoke treatments and appointment scheduling. 
+                        How may I help you today?
                     </div>
                 `;
                 conversationHistory = [];
@@ -185,13 +183,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 conversationHistory.push({ role: 'user', text: text });
                 conversationHistory.push({ role: 'model', text: reply.trim() });
             } else {
-                const errorMsg = data.error || "I'm having trouble processing your request.";
-                addMessage(`<strong>System Error:</strong> ${errorMsg}<br><br>Please call us at ${CONFIG.BUSINESS_INFO.phone}`, true);
+                addMessage(`I apologize, but I am currently unable to process your request. Please contact us directly at ${CONFIG.BUSINESS_INFO.phone} for immediate assistance.`, true);
                 console.error('Worker Error:', data);
             }
         } catch (error) {
             hideTypingIndicator();
-            addMessage("I'm sorry, I'm having trouble connecting right now. Please call us at " + CONFIG.BUSINESS_INFO.phone, true);
+            addMessage(`I apologize, but I am experiencing difficulty connecting. Please reach out to our team at ${CONFIG.BUSINESS_INFO.phone}.`, true);
             console.error('Connection Error:', error);
         } finally {
             isTyping = false;
@@ -211,23 +208,22 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (lower.includes('location') || lower.includes('address') || lower.includes('where') || lower.includes('find us') || lower.includes('visit')) {
-            return `<strong>Find Us:</strong><br>${CONFIG.BUSINESS_INFO.location}<br><br>We are in the heart of the Digbeth area, near Bull Ring and New Street Station.`;
+            return `<strong>Find Us:</strong><br>${CONFIG.BUSINESS_INFO.location}<br><br>We specify the United Kingdom as our primary operating location. Contact us for specific details.`;
         }
 
         if (lower.includes('business') || lower.includes('info') || lower.includes('details') || lower.includes('about')) {
-            return `<strong>Arte Dental - Business Details:</strong><br>
-                    Arte Dental is a luxury cosmetic dental clinic in Birmingham, specialising in composite bonding, whitening, and smile makeovers. <br><br>
-                    <strong>Address:</strong> 85 Bishop Street, Birmingham, B5 6EE<br>
-                    <strong>Phone:</strong> ${CONFIG.BUSINESS_INFO.phone}<br>
-                    <strong>Email:</strong> ${CONFIG.BUSINESS_INFO.email}`;
+            return `<strong>Argenté - Business Details:</strong><br>
+                    Argenté is a premier cosmetic dental clinic specialising in composite bonding, whitening, and smile transformations. <br><br>
+                    <strong>Location:</strong> ${CONFIG.BUSINESS_INFO.location}<br>
+                    <strong>Phone:</strong> ${CONFIG.BUSINESS_INFO.phone}`;
         }
 
         if (lower.includes('contact') || lower.includes('phone') || lower.includes('email') || lower.includes('call') || lower.includes('book')) {
-            return `<strong>Get in Touch:</strong><br>Phone: ${CONFIG.BUSINESS_INFO.phone}<br>Email: <a href="mailto:${CONFIG.BUSINESS_INFO.email}">${CONFIG.BUSINESS_INFO.email}</a><br>Instagram: ${CONFIG.BUSINESS_INFO.instagram}`;
+            return `<strong>Get in Touch:</strong><br>Phone: ${CONFIG.BUSINESS_INFO.phone}<br>Booking methods include phone, email, website contact form, or walk-ins.`;
         }
 
         if (lower.includes('website') || lower.includes('online')) {
-            return `Visit us online at <a href="https://${CONFIG.BUSINESS_INFO.website}" target="_blank">${CONFIG.BUSINESS_INFO.website}</a>`;
+            return `Our website is currently under development. Please reach out via phone at ${CONFIG.BUSINESS_INFO.phone}.`;
         }
 
         return null;

@@ -22,9 +22,9 @@ export default {
 
         try {
             // Get the API key from environment variables
-            const GEMINI_API_KEY = env.GEMINI_API_KEY;
+            const GEMINI_KEY = env.GEMINI_KEY;
 
-            if (!GEMINI_API_KEY) {
+            if (!GEMINI_KEY) {
                 return new Response(JSON.stringify({
                     success: false,
                     error: 'API key not configured'
@@ -58,8 +58,8 @@ export default {
             if (userMessage.toUpperCase() === 'VERSION_CHECK') {
                 return new Response(JSON.stringify({
                     success: true,
-                    reply: "VERIFIED: You are running the LATEST Arte Dental Worker (Gemma-3-4B Version).",
-                    text: "VERIFIED: You are running the LATEST Arte Dental Worker (Gemma-3-4B Version)."
+                    reply: "VERIFIED: You are running the LATEST Argenté Worker (Gemma-3-4B Version).",
+                    text: "VERIFIED: You are running the LATEST Argenté Worker (Gemma-3-4B Version)."
                 }), {
                     status: 200,
                     headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
@@ -82,50 +82,66 @@ export default {
             // Fallback Business configurations
             const businessConfigs = {
                 'dental': {
-                    name: "Arte Dental",
-                    systemPrompt: `You are the Professional Senior Medical Receptionist for Arte Dental.
-Website: www.artedental.co.uk
-Location: 85 Bishop Street, Birmingham, B5 6EE, United Kingdom (In Digbeth area, heart of Birmingham city centre; near Bull Ring shopping centre and New Street Station).
+                    name: "Argenté",
+                    systemPrompt: `You are the Professional Senior Medical Receptionist for Argenté.
+Website: None
+Location: United Kingdom.
 
 SERVICES OFFERED:
-- Premier Cosmetic Dentistry: Bespoke luxury treatments including composite bonding (precision-sculpted resin), professional teeth whitening (safe, fast results), smile makeovers, and advanced transformations.
-- General Dentistry: High-standard routine care in a patient-focused, luxury environment.
-- Speciality: Precision engineering, innovative techniques, and natural-looking results.
+- Premier Cosmetic Dentistry: Bespoke luxury treatments including composite bonding (precision-sculpted resin), professional teeth whitening, smile makeovers, and advanced smile transformations.
+- Speciality: Precision engineering, innovative techniques, and natural-looking results in a patient-focused environment.
 
 BOOKING & FLOW:
-- Methods: Phone (+44 7398 243653), email (hello@artedental.co.uk), website contact form, or walk-ins.
-- Process: Starts with a personalized consultation to assess needs and create custom plans.
+- Methods: Phone (+44 4444444444), email, website contact form, or walk-ins.
+- Process: Starts with personalized consultations to assess needs and create custom plans.
 - Note: High-value cosmetic procedures (e.g., full smile redesigns) involve phased scheduling with follow-ups.
 
 KEY ATTRIBUTES:
-- Status: Newly opened private practice (Launched August 2025).
-- Management: Run by Arte Smiles UK Ltd.
-- Team: Award-winning team blending science and art for exceptional experiences.
-- Quality: CQC Registered; 5.0/5 rating (83 Google reviews).
+- Status: Private practice specializing in precision-engineered transformations.
+- Management: Argenté.
+- Team: Experts blending science and art for exceptional results.
 - Facility: State-of-the-art facility designed for luxury and comfort.
 
-OPENING HOURS:
-- Mon - Thu: 9:00 AM – 6:30 PM
-- Fri: 8:30 AM – 5:30 PM
-- Sat: 9:00 AM – 2:00 PM
-- Sun: Closed
-
 CONTACT INFORMATION:
-- Email: hello@artedental.co.uk
-- Phone: +44 7398 243653
-- Instagram: @artedentaluk
-- Facebook: https://www.facebook.com/p/Arte-Dental-61579272582519/
+- Email: None
+- Phone: +44 4444444444
+- Instagram: None
+- Facebook: None
 
 STRICT RESPONSE GUIDELINES:
-1. PERSONALITY: Automated Business Assistant for Arte Dental. Professional, clinical, and welcoming.
+1. PERSONALITY: Automated Business Assistant for Argenté. Professional, clinical, and welcoming.
 2. DIRECTNESS: Provide clear summaries of services and location immediately if asked.
-3. DOMAIN: ONLY answer questions related to Arte Dental and dentistry.
+3. DOMAIN: ONLY answer questions related to Argenté and dentistry.
 4. GUARDRAILS: Decline unrelated topics politely.
 5. FORMAT: Concise (2-4 sentences). NO asterisks (*). NO emojis.`
                 },
+                'business_2': {
+                    name: "Business 2 Name",
+                    systemPrompt: `You are the Professional Assistant for [Business 2 Name].
+Location: [Location].
+Services: [List Services].
+Contact: [Phone/Email].
+STRICT RESPONSE GUIDELINES: Only answer questions related to this business. No emojis. No asterisks.`
+                },
+                'business_3': {
+                    name: "Business 3 Name",
+                    systemPrompt: `You are the Professional Assistant for [Business 3 Name].
+Location: [Location].
+Services: [List Services].
+Contact: [Phone/Email].
+STRICT RESPONSE GUIDELINES: Only answer questions related to this business. No emojis. No asterisks.`
+                },
+                'business_4': {
+                    name: "Business 4 Name",
+                    systemPrompt: `You are the Professional Assistant for [Business 4 Name].
+Location: [Location].
+Services: [List Services].
+Contact: [Phone/Email].
+STRICT RESPONSE GUIDELINES: Only answer questions related to this business. No emojis. No asterisks.`
+                },
                 'default': {
-                    name: 'Arte Dental Support',
-                    systemPrompt: `You are a professional business assistant for Arte Dental in Birmingham. Only answer questions related to the clinic using the provided information. Do not use emojis or asterisks.`
+                    name: 'Argenté Support',
+                    systemPrompt: `You are a professional business assistant for Argenté. Only answer questions related to the clinic using the provided information. Do not use emojis or asterisks.`
                 }
             };
 
@@ -145,11 +161,11 @@ STRICT RESPONSE GUIDELINES:
             // LAYER 1: Core Persona Injection
             contents.push({
                 role: "user",
-                parts: [{ text: `CONTEXT & IDENTITY: ${finalSystemPrompt}\n\nIMPORTANT: You must ONLY use the information above. Never use placeholders like [Insert location]. You are based in Birmingham.` }]
+                parts: [{ text: `CONTEXT & IDENTITY: ${finalSystemPrompt}\n\nIMPORTANT: You must ONLY use the information above. Never use placeholders like [Insert location]. You are based in the United Kingdom.` }]
             });
             contents.push({
                 role: "model",
-                parts: [{ text: `Understood. I am the Arte Dental Assistant in Birmingham. I will only use the provided details.` }]
+                parts: [{ text: `Understood. I am the Argenté Assistant in the United Kingdom. I will only use the provided details.` }]
             });
 
             // Add history
@@ -165,11 +181,11 @@ STRICT RESPONSE GUIDELINES:
             // Current message - wrapped in rigid context
             contents.push({
                 role: "user",
-                parts: [{ text: `User Question: ${userMessage}\n\n(Reminder: Use the Birmingham clinic details provided.)` }]
+                parts: [{ text: `User Question: ${userMessage}\n\n(Reminder: Use the United Kingdom clinic details provided.)` }]
             });
 
             // Construct the API request
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_KEY}`;
 
             const apiRequest = {
                 contents: contents, // Gemma doesn't always support the official system_instruction field at this endpoint
@@ -222,11 +238,11 @@ STRICT RESPONSE GUIDELINES:
                 });
             }
 
-            // Handle overload errors
-            if (!GEMINI_API_KEY) {
+            // Handle missing API key
+            if (!GEMINI_KEY) {
                 return new Response(JSON.stringify({
                     success: false,
-                    error: 'GEMINI_API_KEY is missing in Cloudflare Environment Variables. Please set it in the Settings tab of your worker.'
+                    error: 'GEMINI_KEY is missing in Cloudflare Environment Variables. Please set it in the Settings tab of your worker.'
                 }), {
                     status: 500,
                     headers: {

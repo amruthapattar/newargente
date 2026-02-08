@@ -33,10 +33,35 @@ h2,
 h3,
 h4,
 h5,
-h6,
-.brand-text {
+h6 {
     font-family: 'Cormorant Garamond', serif;
     color: var(--brand-teal);
+}
+
+.brand-text {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--brand-beige);
+    font-weight: 600;
+    font-size: 3.5rem;
+    vertical-align: middle;
+    letter-spacing: 0.5px;
+    line-height: 1;
+}
+
+.navbar-logo-icon {
+    display: inline-block;
+    width: 56px;
+    height: 56px;
+    background-color: var(--brand-beige);
+    -webkit-mask-image: url('https://www.artedental.co.uk/images/logo-white-plain-symbol.svg');
+    mask-image: url('https://www.artedental.co.uk/images/logo-white-plain-symbol.svg');
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-position: center;
+    mask-position: center;
+    vertical-align: middle;
 }
 
 /* Navigation */
